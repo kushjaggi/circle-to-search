@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Screenshot Assistant</title>
+  <style>
+    :root {
+      --glass-light-start: rgba(255, 255, 255, 0.1);
+      --glass-light-end: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --button-glow-start: #7f9cf5;
+      --button-glow-end: #5a67d8;
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e0;
+      --input-bg: rgba(255, 255, 255, 0.1);
+      --shadow-glow: rgba(93, 135, 255, 0.5);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(145deg, #1f2937, #111827);
+      overflow: hidden;
+    }
+
+    .glass-card {
+      width: 420px;
+      padding: 35px;
+      background: linear-gradient(to bottom right, var(--glass-light-start), var(--glass-light-end));
+      border: 1px solid var(--glass-border);
+      border-radius: 0;
+      backdrop-filter: blur(25px) saturate(160%);
+      -webkit-backdrop-filter: blur(25px) saturate(160%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header img {
+      width: 56px;
+      height: 56px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    input {
+      padding: 14px 16px;
+      font-size: 16px;
+      border-radius: 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background-color: var(--input-bg);
+      color: white;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    input:focus {
+      border-color: var(--button-glow-start);
+      box-shadow: 0 0 0 3px rgba(126, 153, 255, 0.25);
+    }
+
+    button {
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 600;
+      background: linear-gradient(to right, var(--button-glow-start), var(--button-glow-end));
+      color: white;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px var(--shadow-glow);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px var(--shadow-glow);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #status {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-card" id="container">
+    <div class="header">
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712104.png" alt="Icon" />
+      <h1>AI Assistant</h1>
+    </div>
+    <p>Azure API Key:</p>
+    <input type="password" id="apiKey" placeholder="Enter your key here..." />
+    <button id="captureBtn">Capture & Annotate</button>
+    <div id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+  <script src="popup_ui.js"></script>
+</body>
+</html>

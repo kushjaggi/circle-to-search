@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Screenshot Assistant</title>
+    <style>
+      /* Using the same advanced styles from before */
+      :root {
+        /* Default (Light Theme) */
+        --glass-bg-start: rgba(255, 255, 255, 0.18);
+        --glass-bg-end: rgba(255, 255, 255, 0.08);
+        --glass-border: rgba(255, 255, 255, 0.25);
+        --text-primary: #2d3748;
+        --text-secondary: #5e6b7d;
+        --input-bg: rgba(255, 255, 255, 0.25);
+        --input-border: rgba(255, 255, 255, 0.35);
+        --button-primary-bg-start: #5a67d8;
+        --button-primary-bg-end: #4c56aa;
+        --button-primary-hover-start: #7784e5;
+        --button-primary-hover-end: #5e6aaf;
+        --button-primary-text: white;
+        --status-info: #718096;
+        --shadow-color: rgba(0, 0, 0, 0.12);
+        --highlight-color: rgba(255, 255, 255, 0.3);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        /* Dark Theme Overrides */
+        :root {
+          --glass-bg-start: rgba(30, 30, 30, 0.3);
+          --glass-bg-end: rgba(30, 30, 30, 0.2);
+          --glass-border: rgba(30, 30, 30, 0.4);
+          --text-primary: #e2e8f0;
+          --text-secondary: #a0aec0;
+          --input-bg: rgba(0, 0, 0, 0.4);
+          --input-border: rgba(0, 0, 0, 0.5);
+          --button-primary-bg-start: #667eea;
+          --button-primary-bg-end: #5661b3;
+          --button-primary-hover-start: #8299f4;
+          --button-primary-hover-end: #6a71c7;
+          --status-info: #cbd5e0;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+          --highlight-color: rgba(0, 0, 0, 0.4);
+        }
+      }
+
+      html { background-color: transparent; }
+      body {
+        width: 380px; min-height: 200px;
+        padding: 35px; box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--glass-bg-start), var(--glass-bg-end));
+        border: 1px solid var(--glass-border); border-radius: 24px;
+        color: var(--text-primary);
+        backdrop-filter: blur(50px) saturate(160%) brightness(110%);
+        -webkit-backdrop-filter: blur(50px) saturate(160%) brightness(110%);
+        box-shadow: 0 16px 64px 0 var(--shadow-color);
+        position: relative; overflow: hidden;
+      }
+      .container { position: relative; z-index: 1; }
+      .header { display: flex; align-items: center; margin-bottom: 20px; }
+      .header img { margin-right: 16px; width: 48px; height: 48px; }
+      h1 { margin: 0; font-size: 28px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.8px; }
+      p { font-size: 17px; color: var(--text-secondary); margin: 20px 0 15px 0; }
+      input {
+        width: 100%; padding: 16px 17px; box-sizing: border-box; margin-bottom: 15px;
+        border: 1px solid var(--input-border); border-radius: 14px; font-size: 18px;
+        background-color: var(--input-bg); color: var(--text-primary);
+      }
+      button {
+        width: 100%; padding: 18px 22px; margin-top: 20px; border: none; border-radius: 14px;
+        background: linear-gradient(135deg, var(--button-primary-bg-start), var(--button-primary-bg-end));
+        color: var(--button-primary-text); font-size: 20px; font-weight: 600; cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 10px 30px 0 var(--shadow-color);
+      }
+      button:hover { transform: translateY(-2px); box-shadow: 0 12px 36px 0 color-mix(in srgb, var(--shadow-color), black 30%); }
+      #status { font-size: 18px; text-align: center; margin-top: 30px; color: var(--text-primary); font-weight: 500;}
+      #changeKeyBtn {
+        position: absolute; bottom: 15px; right: 20px;
+        background: none; border: none; color: var(--text-secondary);
+        font-size: 12px; cursor: pointer; opacity: 0.7;
+      }
+      #changeKeyBtn:hover { opacity: 1; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div id="setup-view">
+        <div class="header">
+            <img src="icon48.png" alt="Icon" width="48" height="48" />
+            <h1>AI Assistant</h1>
+        </div>
+        <p>Enter your Azure API Key:</p>
+        <input type="password" id="apiKey" placeholder="Paste your key here..."/>
+        <button id="saveBtn">Save & Capture</button>
+    </div>
+
+    <div id="active-view" style="display: none;">
+        <div class="header">
+            <img src="icon48.png" alt="Icon" width="48" height="48" />
+            <h1>AI Assistant</h1>
+        </div>
+        <div id="status">Starting...</div>
+        <button id="changeKeyBtn">Change Key</button>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
